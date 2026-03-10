@@ -1,0 +1,22 @@
+{
+  "name": "bookshelf",
+  "version": "1.0.0",
+  "description": "Claude Code plugin for the BookShelf API project - provides commands, skills, and agents for REST API development with TypeScript and Express",
+  "author": "Workshop Team",
+  "skills": [
+    "skills/api-conventions",
+    "skills/db-migration"
+  ],
+  "agents": [
+    "agents/security-reviewer",
+    "agents/test-writer"
+  ],
+  "commands": [
+    "commands/add-endpoint.md",
+    "commands/review-code.md",
+    "commands/generate-tests.md"
+  ],
+  "rules": [
+    "rules/testing.md"
+  ]
+}

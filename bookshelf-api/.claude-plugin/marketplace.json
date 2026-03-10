@@ -1,0 +1,13 @@
+{
+  "name": "BookShelf Workshop Plugins",
+  "description": "Plugin marketplace for the BookShelf API workshop project",
+  "plugins": [
+    {
+      "name": "bookshelf",
+      "version": "1.0.0",
+      "description": "Commands, skills, and agents for REST API development with TypeScript and Express",
+      "path": "./",
+      "tags": ["typescript", "express", "rest-api", "sqlite", "workshop"]
+    }
+  ]
+}
