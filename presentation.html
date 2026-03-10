@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Workshop - Projektkickoff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-primary: #0A0E14;
+  --bg-secondary: #0D1117;
+  --bg-card: rgba(255,255,255,0.03);
+  --bg-card-hover: rgba(255,255,255,0.06);
+  --cyan: #0F969C;
+  --cyan-bright: #14B8BF;
+  --cyan-dim: rgba(15,150,156,0.15);
+  --cyan-glow: rgba(15,150,156,0.35);
+  --gold: #F6C90E;
+  --gold-dim: rgba(246,201,14,0.12);
+  --gold-glow: rgba(246,201,14,0.25);
+  --green: #00ff88;
+  --green-dim: rgba(0,255,136,0.08);
+  --blue: #5B8DB8;
+  --blue-dim: rgba(91,141,184,0.12);
+  --orange: #E69D3A;
+  --orange-dim: rgba(230,157,58,0.12);
+  --purple: #A855F7;
+  --purple-dim: rgba(168,85,247,0.10);
+  --text: #E8ECF1;
+  --text-dim: #A0AABB;
+  --text-muted: #5A6478;
+  --border: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-bg: rgba(20,25,34,0.6);
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Grid pattern overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15,150,156,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,150,156,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(15,150,156,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(246,201,14,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 15% 80%, rgba(168,85,247,0.04) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.hero-logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.8s ease;
+  filter: drop-shadow(0 0 30px rgba(15,150,156,0.3));
+}
+
+.hero-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+  animation: fadeInDown 0.8s ease 0.1s both;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s ease 0.15s both;
+  background: linear-gradient(135deg, #fff 30%, var(--cyan-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero .subtitle {
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  color: var(--text-dim);
+  margin-bottom: 0.6rem;
+  animation: fadeInUp 0.8s ease 0.25s both;
+}
+
+.hero .subtext {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  color: var(--gold);
+  padding: 0.4rem 1.2rem;
+  background: var(--gold-dim);
+  border: 1px solid rgba(246,201,14,0.15);
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 4rem;
+  animation: fadeInUp 0.8s ease 0.35s both;
+}
+
+/* Timeline roadmap */
+.timeline {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  animation: fadeInUp 0.8s ease 0.5s both;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan-dim), var(--cyan), var(--cyan-dim), transparent);
+  z-index: 0;
+}
+
+.timeline-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateY(-6px);
+}
+
+.timeline-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  border: 1.5px solid rgba(15,150,156,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(15,150,156,0.05);
+}
+
+.timeline-item:hover .timeline-icon {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px var(--cyan-glow);
+  background: rgba(15,150,156,0.1);
+}
+
+.timeline-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 120px;
+  color: var(--text-dim);
+  transition: color 0.3s ease;
+}
+
+.timeline-item:hover .timeline-label {
+  color: var(--cyan-bright);
+}
+
+.timeline-num {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+/* ===== STICKY NAV ===== */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,14,20,0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0.6rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: box-shadow 0.3s ease;
+}
+
+.sticky-nav.scrolled {
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.nav-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-pill:hover {
+  color: var(--text);
+  background: var(--bg-card);
+}
+
+.nav-pill.active {
+  color: var(--gold);
+  border-color: rgba(246,201,14,0.2);
+  background: var(--gold-dim);
+}
+
+.nav-pill .pill-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+/* ===== BLOCK SECTIONS ===== */
+.block-section {
+  min-height: 100vh;
+  padding: 5rem 3rem 4rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.block-section:nth-child(odd) {
+  background: rgba(15,150,156,0.01);
+}
+
+.block-section:nth-child(even) {
+  background: rgba(0,0,0,0.2);
+}
+
+/* Subtle glow at top of each section */
+.block-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan-dim), transparent);
+}
+
+.block-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.block-header.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.block-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.block-number .block-icon {
+  font-size: 1.5rem;
+}
+
+.block-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.block-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 1rem;
+  border-radius: 8px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(246,201,14,0.15);
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+/* Three column cards */
+.block-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto 2.5rem;
+  width: 100%;
+}
+
+.block-card {
+  border-radius: 16px;
+  padding: 1.8rem;
+  border: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(10px);
+}
+
+.block-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.block-card:nth-child(1) { transition-delay: 0.1s; }
+.block-card:nth-child(2) { transition-delay: 0.25s; }
+.block-card:nth-child(3) { transition-delay: 0.4s; }
+
+/* Feature card - blue/cyan tint */
+.card-feature {
+  background: linear-gradient(160deg, rgba(91,141,184,0.08) 0%, var(--glass-bg) 100%);
+  border-color: rgba(91,141,184,0.15);
+}
+
+.card-feature:hover {
+  border-color: rgba(91,141,184,0.3);
+  box-shadow: 0 8px 40px rgba(91,141,184,0.08);
+}
+
+.card-feature .card-icon-badge {
+  background: var(--blue-dim);
+  color: var(--blue);
+  border: 1px solid rgba(91,141,184,0.15);
+}
+
+/* Praxis card - gold/orange tint */
+.card-praxis {
+  background: linear-gradient(160deg, rgba(246,201,14,0.05) 0%, var(--glass-bg) 100%);
+  border-color: rgba(246,201,14,0.1);
+}
+
+.card-praxis:hover {
+  border-color: rgba(246,201,14,0.25);
+  box-shadow: 0 8px 40px rgba(246,201,14,0.06);
+}
+
+.card-praxis .card-icon-badge {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid rgba(246,201,14,0.15);
+}
+
+/* Hands-on card - green tint */
+.card-handson {
+  background: linear-gradient(160deg, rgba(0,255,136,0.04) 0%, var(--glass-bg) 100%);
+  border-color: rgba(0,255,136,0.08);
+}
+
+.card-handson:hover {
+  border-color: rgba(0,255,136,0.2);
+  box-shadow: 0 8px 40px rgba(0,255,136,0.05);
+}
+
+.card-handson .card-icon-badge {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(0,255,136,0.12);
+}
+
+.card-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.2rem;
+}
+
+.card-icon-badge .badge-icon {
+  font-size: 0.95rem;
+}
+
+.block-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.block-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.block-card li {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.card-feature li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: 0.6;
+}
+
+.card-praxis li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.card-handson li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.5;
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: rgba(15,150,156,0.1);
+  padding: 0.15em 0.45em;
+  border-radius: 5px;
+  color: var(--cyan-bright);
+  border: 1px solid rgba(15,150,156,0.1);
+  white-space: nowrap;
+}
+
+/* Key message */
+.key-message {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(90deg, rgba(246,201,14,0.06) 0%, transparent 100%);
+  border-radius: 0 12px 12px 0;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+.key-message.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.key-message-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+}
+
+.key-message p {
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+  z-index: 1;
+  position: relative;
+}
+
+.footer span {
+  color: var(--cyan);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15,150,156,0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15,150,156,0.4);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .block-columns {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+  }
+  .block-card:nth-child(1),
+  .block-card:nth-child(2),
+  .block-card:nth-child(3) {
+    transition-delay: 0.1s;
+  }
+  .timeline {
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .timeline::before {
+    display: none;
+  }
+  .sticky-nav {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <img src="../assets/logo.png" alt="Human in the Core" class="hero-logo">
+  <div class="hero-brand">Human in the Core</div>
+  <h1>Claude Code Workshop</h1>
+  <p class="subtitle">Projektkickoff &mdash; COBOL-zu-Java Migration</p>
+  <p class="subtext">Demo-Projekt: BookShelf API &middot; TypeScript / Node.js</p>
+
+  <div class="timeline">
+    <a href="#block1" class="timeline-item">
+      <span class="timeline-num">01</span>
+      <span class="timeline-icon">&#128196;</span>
+      <span class="timeline-label">CLAUDE.md &amp; /init</span>
+    </a>
+    <a href="#block2" class="timeline-item">
+      <span class="timeline-num">02</span>
+      <span class="timeline-icon">&#9654;</span>
+      <span class="timeline-label">Custom Commands</span>
+    </a>
+    <a href="#block3" class="timeline-item">
+      <span class="timeline-num">03</span>
+      <span class="timeline-icon">&#129504;</span>
+      <span class="timeline-label">Skills</span>
+    </a>
+    <a href="#block4" class="timeline-item">
+      <span class="timeline-num">04</span>
+      <span class="timeline-icon">&#128101;</span>
+      <span class="timeline-label">Subagents &amp; Teams</span>
+    </a>
+    <a href="#block5" class="timeline-item">
+      <span class="timeline-num">05</span>
+      <span class="timeline-icon">&#128200;</span>
+      <span class="timeline-label">Context &amp; Memory</span>
+    </a>
+    <a href="#block6" class="timeline-item">
+      <span class="timeline-num">06</span>
+      <span class="timeline-icon">&#129513;</span>
+      <span class="timeline-label">Plugins</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== STICKY NAV ===== -->
+<nav class="sticky-nav" id="stickyNav">
+  <a href="#block1" class="nav-pill" data-target="block1"><span class="pill-num">01</span> CLAUDE.md &amp; /init</a>
+  <a href="#block2" class="nav-pill" data-target="block2"><span class="pill-num">02</span> Custom Commands</a>
+  <a href="#block3" class="nav-pill" data-target="block3"><span class="pill-num">03</span> Skills</a>
+  <a href="#block4" class="nav-pill" data-target="block4"><span class="pill-num">04</span> Subagents &amp; Teams</a>
+  <a href="#block5" class="nav-pill" data-target="block5"><span class="pill-num">05</span> Context &amp; Memory</a>
+  <a href="#block6" class="nav-pill" data-target="block6"><span class="pill-num">06</span> Plugins &amp; Marketplace</a>
+</nav>
+
+<!-- ===== BLOCK 1 ===== -->
+<section class="block-section" id="block1">
+  <div class="block-header">
+    <div class="block-number"><span class="block-icon">&#128196;</span> Block 1</div>
+    <h2 class="block-title">CLAUDE.md &amp; /init</h2>
+    <span class="block-time">30 &ndash; 40 Min</span>
+  </div>
+  <div class="block-columns">
+    <div class="block-card card-feature">
+      <div class="card-icon-badge"><span class="badge-icon">&#128161;</span> Feature</div>
+      <h3>Projektkontext definieren</h3>
+      <ul>
+        <li>Was ist <code>CLAUDE.md</code>? Persistente Projektinstruktionen</li>
+        <li>Hierarchie: Managed Policy &rarr; Projekt &rarr; User</li>
+        <li><code>/init</code> &ndash; automatische Analyse &amp; Generierung</li>
+        <li><code>.claude/rules/</code> &ndash; path-scoped, themenspezifische Regeln</li>
+        <li><code>@imports</code> f&uuml;r Referenzen auf andere Dateien</li>
+      </ul>
+    </div>
+    <div class="block-card card-praxis">
+      <div class="card-icon-badge"><span class="badge-icon">&#128065;</span> Praxisbeispiel</div>
+      <h3>human-in-the-core Plugin</h3>
+      <ul>
+        <li>Reale <code>CLAUDE.md</code> mit <strong>329 Zeilen</strong></li>
+        <li>Repository Overview, Core Philosophy, Workflow Phases</li>
+        <li>Subagents, Workflow-Phasen &amp; Konventionen definiert</li>
+        <li>Path-scoped Rules f&uuml;r verschiedene Verzeichnisse</li>
+      </ul>
+    </div>
+    <div class="block-card card-handson">
+      <div class="card-icon-badge"><span class="badge-icon">&#128295;</span> Hands-on</div>
+      <h3>BookShelf API konfigurieren</h3>
+      <ul>
+        <li><code>/init</code> im BookShelf-Projekt ausf&uuml;hren</li>
+        <li><code>CLAUDE.md</code> um Coding-Konventionen erg&auml;nzen</li>
+        <li>API-Design-Regeln: <code>{ data, error }</code> Format</li>
+        <li><code>.claude/rules/testing.md</code> mit Testkonventionen</li>
+        <li>Test: Neuen Endpoint bauen &rarr; H&auml;lt Claude sich an die Regeln?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-message">
+    <div class="key-message-label">Key Takeaway</div>
+    <p>&bdquo;Die CLAUDE.md IST euer Projekthandbuch f&uuml;r die KI&ldquo;</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 2 ===== -->
+<section class="block-section" id="block2">
+  <div class="block-header">
+    <div class="block-number"><span class="block-icon">&#9654;</span> Block 2</div>
+    <h2 class="block-title">Custom Commands</h2>
+    <span class="block-time">30 &ndash; 40 Min</span>
+  </div>
+  <div class="block-columns">
+    <div class="block-card card-feature">
+      <div class="card-icon-badge"><span class="badge-icon">&#128161;</span> Feature</div>
+      <h3>Wiederverwendbare Slash-Befehle</h3>
+      <ul>
+        <li>Speicherort: <code>.claude/commands/</code> (Markdown-Dateien)</li>
+        <li>Frontmatter: name, description, argument-hint</li>
+        <li><code>$ARGUMENTS</code>, <code>$0</code>, <code>$1</code> &ndash; Parameter-Substitution</li>
+        <li>Scope: Projekt-level vs. User-level</li>
+        <li><code>disable-model-invocation</code> f&uuml;r manuelle Kontrolle</li>
+      </ul>
+    </div>
+    <div class="block-card card-praxis">
+      <div class="card-icon-badge"><span class="badge-icon">&#128065;</span> Praxisbeispiel</div>
+      <h3>28 Migration-Commands</h3>
+      <ul>
+        <li><code>/conduct-kickoff</code> &rarr; Phase 0 Initialisierung</li>
+        <li><code>/analyze-repo-structure</code> &rarr; Phase 1 Analyse</li>
+        <li><code>/extract-file-details</code> &rarr; Phase 2 Details</li>
+        <li><code>/qa-workflow-demo</code> &rarr; QA-Workflow</li>
+        <li>Aufbau eines konkreten Commands live zeigen</li>
+      </ul>
+    </div>
+    <div class="block-card card-handson">
+      <div class="card-icon-badge"><span class="badge-icon">&#128295;</span> Hands-on</div>
+      <h3>Drei Commands erstellen</h3>
+      <ul>
+        <li><code>/add-endpoint &lt;resource&gt;</code> &ndash; CRUD nach Konvention</li>
+        <li><code>/review-code</code> &ndash; Review mit Checkliste</li>
+        <li><code>/generate-tests &lt;file&gt;</code> &ndash; Tests generieren</li>
+        <li>Jeden Command live testen</li>
+        <li>Bonus: <code>$ARGUMENTS</code> f&uuml;r Ressourcennamen</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-message">
+    <div class="key-message-label">Key Takeaway</div>
+    <p>&bdquo;Commands bilden euren Workflow als wiederholbare Schritte ab&ldquo;</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 3 ===== -->
+<section class="block-section" id="block3">
+  <div class="block-header">
+    <div class="block-number"><span class="block-icon">&#129504;</span> Block 3</div>
+    <h2 class="block-title">Skills</h2>
+    <span class="block-time">30 &ndash; 40 Min</span>
+  </div>
+  <div class="block-columns">
+    <div class="block-card card-feature">
+      <div class="card-icon-badge"><span class="badge-icon">&#128161;</span> Feature</div>
+      <h3>Expertenwissen kapseln</h3>
+      <ul>
+        <li>Skills vs. Commands: Supporting Files m&ouml;glich</li>
+        <li>Speicherort: <code>.claude/skills/&lt;name&gt;/SKILL.md</code></li>
+        <li>On-Demand Loading: Description immer, Content bei Nutzung</li>
+        <li>Auto-Invocation vs. Manual-Only</li>
+        <li><code>user-invocable: false</code> f&uuml;r Hintergrundwissen</li>
+      </ul>
+    </div>
+    <div class="block-card card-praxis">
+      <div class="card-icon-badge"><span class="badge-icon">&#128065;</span> Praxisbeispiel</div>
+      <h3>Mainframe Discovery Toolkit</h3>
+      <ul>
+        <li><strong>7 Skills</strong> f&uuml;r Mainframe-Analyse</li>
+        <li><code>inventory/SKILL.md</code> &rarr; File-Scanning</li>
+        <li><code>dependencies/SKILL.md</code> &rarr; Call-Graph-Extraktion</li>
+        <li><code>complexity/SKILL.md</code> &rarr; Komplexit&auml;tsanalyse</li>
+        <li>Task-Management Skill mit umfangreichem Workflow</li>
+      </ul>
+    </div>
+    <div class="block-card card-handson">
+      <div class="card-icon-badge"><span class="badge-icon">&#128295;</span> Hands-on</div>
+      <h3>Zwei Skills entwickeln</h3>
+      <ul>
+        <li><code>/api-conventions</code> mit Supporting Files:
+          error-format.md, examples.md</li>
+        <li><code>/db-migration</code> f&uuml;r Schema-&Auml;nderungen</li>
+        <li><code>user-invocable: false</code> &rarr; automatisch bei DB-&Auml;nderungen</li>
+        <li>Test: Endpoint bauen &rarr; Nutzt Claude den Skill?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-message">
+    <div class="key-message-label">Key Takeaway</div>
+    <p>&bdquo;Skills sind wiederverwendbares Expertenwissen mit Kontext&ldquo;</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 4 ===== -->
+<section class="block-section" id="block4">
+  <div class="block-header">
+    <div class="block-number"><span class="block-icon">&#128101;</span> Block 4</div>
+    <h2 class="block-title">Subagents &amp; Agent Teams</h2>
+    <span class="block-time">30 &ndash; 40 Min</span>
+  </div>
+  <div class="block-columns">
+    <div class="block-card card-feature">
+      <div class="card-icon-badge"><span class="badge-icon">&#128161;</span> Feature</div>
+      <h3>Spezialisierte KI-Assistenten</h3>
+      <ul>
+        <li>Isolierte Agents mit eigenem Kontext</li>
+        <li>Built-in: <code>Explore</code> (Haiku, read-only), <code>Plan</code></li>
+        <li>Custom Agents: <code>.claude/agents/&lt;name&gt;/agent.md</code></li>
+        <li>Frontmatter: tools, model, maxTurns, permissionMode</li>
+        <li>Agent Teams: Parallele Sessions, Shared Task List</li>
+      </ul>
+    </div>
+    <div class="block-card card-praxis">
+      <div class="card-icon-badge"><span class="badge-icon">&#128065;</span> Praxisbeispiel</div>
+      <h3>15 Subagents im Einsatz</h3>
+      <ul>
+        <li><code>mainframe_expert</code> &ndash; Model: Sonnet, 35+ Jahre Expertise</li>
+        <li><code>quality-evaluator</code> &ndash; Model: Haiku, Scoring 0-100</li>
+        <li><code>analysis-coordinator</code> &ndash; Multi-Phase Orchestrierung</li>
+        <li><code>decomposition-strategist</code> &ndash; 5-15K LOC Slices</li>
+        <li>QA: Generation &rarr; Evaluation &rarr; Routing &rarr; Refinement</li>
+      </ul>
+    </div>
+    <div class="block-card card-handson">
+      <div class="card-icon-badge"><span class="badge-icon">&#128295;</span> Hands-on</div>
+      <h3>Agents bauen &amp; orchestrieren</h3>
+      <ul>
+        <li><code>security-reviewer</code> (Haiku): SQL-Injection, Validierung</li>
+        <li><code>test-writer</code> (Sonnet): Tests aus Code generieren</li>
+        <li>Agent Team Demo: 2 Teammates parallel</li>
+        <li>Teammate 1: Security Review aller Endpoints</li>
+        <li>Teammate 2: Test Coverage erh&ouml;hen</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-message">
+    <div class="key-message-label">Key Takeaway</div>
+    <p>&bdquo;Subagents sind eure Fachexperten &ndash; jeder mit eigener Rolle und eigenem Kontext&ldquo;</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 5 ===== -->
+<section class="block-section" id="block5">
+  <div class="block-header">
+    <div class="block-number"><span class="block-icon">&#128200;</span> Block 5</div>
+    <h2 class="block-title">Context Window &amp; Memory</h2>
+    <span class="block-time">30 &ndash; 40 Min</span>
+  </div>
+  <div class="block-columns">
+    <div class="block-card card-feature">
+      <div class="card-icon-badge"><span class="badge-icon">&#128161;</span> Feature</div>
+      <h3>Kontext meistern</h3>
+      <ul>
+        <li>Context Window: History, Files, CLAUDE.md, Skills, Tools</li>
+        <li>Auto-Komprimierung: Risiko f&uuml;r fr&uuml;he Instruktionen</li>
+        <li><code>/compact</code> &rarr; manuell komprimieren mit Fokus-Hinweis</li>
+        <li><code>/context</code> &rarr; Context-Nutzung inspizieren</li>
+        <li>Auto Memory: <code>MEMORY.md</code> (200 Zeilen, auto-load)</li>
+        <li>Topic-Files laden on-demand</li>
+      </ul>
+    </div>
+    <div class="block-card card-praxis">
+      <div class="card-icon-badge"><span class="badge-icon">&#128065;</span> Praxisbeispiel</div>
+      <h3>107.600 LOC COBOL meistern</h3>
+      <ul>
+        <li><strong>107.600 LOC</strong> in handhabbare Slices aufteilen</li>
+        <li><code>decomposition-strategist</code> &rarr; 5-15K LOC pro Slice</li>
+        <li>Jeder Slice passt in ein Context Window</li>
+        <li>Skills: On-Demand Loading spart Kontext</li>
+        <li>Subagents: Isolieren verbose Output</li>
+      </ul>
+    </div>
+    <div class="block-card card-handson">
+      <div class="card-icon-badge"><span class="badge-icon">&#128295;</span> Hands-on</div>
+      <h3>Context-Management &uuml;ben</h3>
+      <ul>
+        <li>Experiment: Dateien laden, <code>/context</code> beobachten</li>
+        <li><code>/compact</code> nutzen &amp; Unterschied sehen</li>
+        <li>Memory: Konventionen merken lassen, neue Session testen</li>
+        <li><code>patterns.md</code> in Memory manuell erstellen</li>
+        <li>Gro&szlig;e Task-Strategie: Subagent-Analyse + Hauptsession</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-message">
+    <div class="key-message-label">Key Takeaway</div>
+    <p>&bdquo;Bei gro&szlig;en Projekten ist Context-Management der Schl&uuml;ssel zum Erfolg&ldquo;</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 6 ===== -->
+<section class="block-section" id="block6">
+  <div class="block-header">
+    <div class="block-number"><span class="block-icon">&#129513;</span> Block 6</div>
+    <h2 class="block-title">Plugins &amp; Marketplace</h2>
+    <span class="block-time">30 &ndash; 40 Min</span>
+  </div>
+  <div class="block-columns">
+    <div class="block-card card-feature">
+      <div class="card-icon-badge"><span class="badge-icon">&#128161;</span> Feature</div>
+      <h3>Erweiterbar &amp; teilbar</h3>
+      <ul>
+        <li>Plugins: Skills + Agents + Hooks + MCP + Settings</li>
+        <li>Struktur: <code>.claude-plugin/plugin.json</code></li>
+        <li>Namespacing: <code>/plugin-name:skill-name</code></li>
+        <li>Marketplace: Offiziell (Anthropic) + Custom (eigene Teams)</li>
+        <li>Installation: <code>/plugin install</code>, <code>--plugin-dir</code></li>
+      </ul>
+    </div>
+    <div class="block-card card-praxis">
+      <div class="card-icon-badge"><span class="badge-icon">&#128065;</span> Praxisbeispiel</div>
+      <h3>Plugin-&Ouml;kosystem</h3>
+      <ul>
+        <li><code>marketplace.json</code> mit 3 registrierten Plugins</li>
+        <li>human-in-the-core, mainframe-discovery-toolkit, task-manager</li>
+        <li><code>plugin.json</code> Manifest: Metadaten &amp; Abh&auml;ngigkeiten</li>
+        <li>Namespacing: <code>/human-in-the-core:conduct-kickoff</code></li>
+        <li>Semantic Versioning f&uuml;r Releases</li>
+      </ul>
+    </div>
+    <div class="block-card card-handson">
+      <div class="card-icon-badge"><span class="badge-icon">&#128295;</span> Hands-on</div>
+      <h3>BookShelf Plugin erstellen</h3>
+      <ul>
+        <li><code>.claude-plugin/plugin.json</code> mit Metadaten</li>
+        <li>Skills &amp; Agents in Plugin-Struktur verschieben</li>
+        <li>Testen mit <code>--plugin-dir ./bookshelf-plugin</code></li>
+        <li>Namespacing: <code>/bookshelf:add-endpoint</code></li>
+        <li>Bonus: <code>marketplace.json</code> f&uuml;r das Plugin</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-message">
+    <div class="key-message-label">Key Takeaway</div>
+    <p>&bdquo;Plugins machen eure Arbeit teilbar und versionierbar&ldquo;</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>Human in the Core</span> &middot; Agentic System Migrations &middot; Claude Code Workshop 2026
+</footer>
+
+<script>
+// Scroll animations
+const animateElements = document.querySelectorAll('.block-header, .block-card, .key-message');
+const animateObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+animateElements.forEach(el => animateObserver.observe(el));
+
+// Active nav pill
+const sections = document.querySelectorAll('.block-section');
+const navPills = document.querySelectorAll('.nav-pill');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navPills.forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.target === id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(section => navObserver.observe(section));
+
+// Sticky nav shadow
+const stickyNav = document.getElementById('stickyNav');
+const heroSection = document.getElementById('hero');
+
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    stickyNav.classList.toggle('scrolled', !entry.isIntersecting);
+  });
+}, { threshold: 0 });
+
+heroObserver.observe(heroSection);
+</script>
+
+</body>
+</html>
