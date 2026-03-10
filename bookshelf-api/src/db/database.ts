@@ -1,13 +1,19 @@
 import Database from 'better-sqlite3';
 import path from 'path';
+import fs from 'fs';
 
 // TODO: Make database path configurable via environment variable
-const DB_PATH = path.join(__dirname, '../../data/bookshelf.db');
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, '../../data/bookshelf.db');
 
 let db: Database.Database;
 
 export function getDatabase(): Database.Database {
   if (!db) {
+    // Ensure data directory exists
+    const dir = path.dirname(DB_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
     db = new Database(DB_PATH);
     db.pragma('journal_mode = WAL');
     initializeTables();

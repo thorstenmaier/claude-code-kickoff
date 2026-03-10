@@ -20,8 +20,10 @@ app.get('/health', (_req, res) => {
 // Currently, unhandled errors return Express's default HTML error page
 
 // DELIBERATE: No global error handler - thrown errors crash ungracefully
-app.listen(PORT, () => {
-  console.log(`BookShelf API running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`BookShelf API running on http://localhost:${PORT}`);
+  });
+}
 
 export default app;
